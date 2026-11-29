@@ -6,9 +6,11 @@ Player dashboard at `/app`, built with Vite + React. Game play at `/play` stays 
 
 ```bash
 # from repo root
-npm run build:web    # → public/app-dist/
+npm run build:web    # → public/app-dist/ (commit this after dashboard changes)
 npm run dev:web      # Vite on :5173 (proxies /api /ws to :3000)
 ```
+
+Render Free skips Vite build and serves the committed `public/app-dist/`.
 
 ## Cutover / rollback
 

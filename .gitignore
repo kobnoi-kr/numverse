@@ -7,6 +7,4 @@ web/node_modules/
 !.env.example
 data/
 backups/
-# Built by `npm run build:web` (Render buildCommand)
-public/app-dist/
 

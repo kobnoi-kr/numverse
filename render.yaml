@@ -3,7 +3,8 @@ services:
     name: dont-pick-the-number
     runtime: node
     plan: free
-    buildCommand: npm install && npm run build:web && npx prisma generate && npx prisma migrate deploy
+    # Dashboard React assets are committed in public/app-dist (skip Vite on Render Free).
+    buildCommand: npm install && npx prisma generate && npx prisma migrate deploy
     startCommand: npm start
     healthCheckPath: /
     envVars:
