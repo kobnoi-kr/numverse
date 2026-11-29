@@ -113,9 +113,26 @@ function publicFileExists(rel) {
   }
 }
 
-/** Map /app → app.html, keep real assets as-is. */
+/** Prefer React build at public/app-dist when present (REACT_DASHBOARD=0 forces legacy). */
+function useReactDashboard() {
+  return (
+    process.env.REACT_DASHBOARD !== "0" &&
+    publicFileExists("app-dist/index.html")
+  );
+}
+
+/** Map /app → React dashboard (or legacy app.html), keep real assets as-is. */
 function resolvePublicName(pathname) {
   if (pathname === "/" || pathname === "") return PUBLIC_PAGE;
+  if (pathname === "/app" || pathname === "/app/") {
+    if (useReactDashboard()) return "app-dist/index.html";
+    return publicFileExists("app.html") ? "app.html" : null;
+  }
+  if (pathname === "/app-legacy" || pathname === "/app-legacy/") {
+    if (publicFileExists("app-legacy.html")) return "app-legacy.html";
+    if (publicFileExists("app.html")) return "app.html";
+    return null;
+  }
   const raw = String(pathname || "").replace(/^\/+/, "");
   const rel = safePublicRel(raw);
   if (!rel) return null;
